@@ -50,14 +50,15 @@ struct ContentView: View {
             
             List{
                 ForEach(people, id: \.key) { p in
-                    Text("Name: \(p.name) \n Favorite Number: \(p.favNum) \n Favorite Color: \(p.favColor)")
+                    Text("Name: \(p.name) \n Favorite Number:\(p.favNum) \n Favorite Color:\(p.favColor)")
                 }
             }
             
             
         }
-        .onAppear(
-        )
+        .onAppear(){
+            fireBaseRead()
+        }
         
         
     }
