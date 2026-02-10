@@ -51,7 +51,19 @@ struct ContentView: View {
             List{
                 ForEach(people, id: \.key) { p in
                     Text("Name: \(p.name) \n Favorite Number:\(p.favNum) \n Favorite Color:\(p.favColor)")
+                        .swipeActions {
+                            Button("Delete"){
+                                p.deleteFromFirebase()
+                            }
+                            Button("Edit"){
+                                if let a = Int(favNum){
+                                    let d = ["name": name, "favNum": a, "favColor": favColor]
+                                    p.updateFirebase(data: d)
+                                }
+                            }
+                        }
                 }
+                
             }
             
             
@@ -79,6 +91,33 @@ struct ContentView: View {
                
             
         })
+        
+        ref.child("people").observe(.childRemoved, with: { (snapshot) in
+            let k = snapshot.key
+            //looping thru students for key
+            for i in 0..<people.count{
+                if people[i].key == k{
+                    people.remove(at: i)
+                    return
+                }
+            }
+        })
+        ref.child("people").observe(.childChanged, with: { (snapshot) in
+            //creating a new student object with the values
+            let s = Person(dict: snapshot.value as! [String:Any])
+            //putting the key in the new object
+            s.key = snapshot.key
+            //trying to find the object with the key to replace it
+            for i in 0..<people.count{
+                if people[i].key == snapshot.key{
+                    people[i] = s
+                    break
+                }
+            }
+        })
+        
+        
+        
     }
     
 }

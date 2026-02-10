@@ -53,4 +53,12 @@ class Person{
         ref.child("people").childByAutoId().setValue(dict)
     }
     
+    func deleteFromFirebase(){
+        ref.child("people").child(key).removeValue()
+    }
+    
+    func updateFirebase(data: [String:Any]){
+        ref.child("people").child(key).updateChildValues(data)
+    }
+    
 }
